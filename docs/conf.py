@@ -8,10 +8,10 @@ import os
 import sys
 import django
 
+sys.path.insert(0, os.path.abspath(".."))
+
 os.environ['DJANGO_SETTINGS_MODULE'] = 'tom_base.settings'
 django.setup()
-
-sys.path.insert(0, os.path.abspath(".."))
 
 extensions = [
     "sphinx.ext.autodoc",
@@ -36,6 +36,10 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "requirements.txt"]
 # If true, `todo` and `todoList` produce output, else they produce nothing.
 todo_include_todos = False
 today_fmt = "%Y-%m-%d %H:%M"
+
+# this repeats a default in the breeze theme, but it fixes a Sphinx bug
+# that breaks incremental builds
+python_maximum_signature_line_length = 60
 
 # -- Options for HTML output -------------------------------------------
 html_theme = "breeze"
